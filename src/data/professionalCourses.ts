@@ -304,7 +304,7 @@ export const professionalCourses: Course[] = [
       level(
         "ts-1",
         l("TypeScript Fundamentals", "أساسيات TypeScript"),
-        1200,
+        1000,
         l(
           "Build a typed task-management data module with domain models, utility functions, and safe API parsing.",
           "ابنِ وحدة بيانات لإدارة المهام بنماذج نطاق ودوال مساعدة ذات أنواع واضحة وتحليل آمن لبيانات API.",
@@ -365,7 +365,7 @@ export const professionalCourses: Course[] = [
       level(
         "ts-2",
         l("TypeScript with React", "TypeScript مع React"),
-        1200,
+        1000,
         l(
           "Create a React + TypeScript project-management dashboard with a typed API layer and strongly typed state management.",
           "أنشئ لوحة لإدارة المشاريع باستخدام React وTypeScript مع طبقة API وإدارة حالة ذات أنواع دقيقة.",

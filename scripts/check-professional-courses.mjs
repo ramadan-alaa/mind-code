@@ -20,7 +20,7 @@ await fs.mkdir("artifacts", { recursive: true });
 const expected = [
   ["git-github", 1, 4, 8, 700, 700, 8],
   ["tailwind-css", 1, 5, 10, 900, 900, 10],
-  ["typescript", 2, 5, 10, 1200, 2400, 20],
+  ["typescript", 2, 5, 10, 1000, 2000, 20],
   ["nextjs", 3, 6, 12, 1400, 4200, 36],
 ];
 await page.goto(origin + "/courses", { waitUntil: "domcontentloaded" });
