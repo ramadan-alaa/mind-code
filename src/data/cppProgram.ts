@@ -30,7 +30,7 @@ const level = (
   id: `cpp-level-${number}`,
   slug: `level-${number}`,
   price: 1200,
-  hoursPerSession: 0,
+  hoursPerSession: 2,
   overview: text(...overview),
   prerequisites: text(...prerequisites),
   project: text(...project),
@@ -56,7 +56,7 @@ export const cppProgram: Course = {
   symbol: "C++",
   price: 1200,
   sessions: 5,
-  hours: 0,
+  hours: 10,
   difficulty: "beginner",
   category: "languages",
   audience: text(
@@ -101,15 +101,15 @@ export const cppProgram: Course = {
     {
       q: text("How is the C++ track delivered?", "الدراسة في مسار C++ بتكون إزاي؟"),
       a: text(
-        "The track is delivered online in small interactive groups, with live explanations, guided problem solving, and instructor review. It has 3 levels with 5 sessions per level (15 sessions total). Ask us about available schedules.",
-        "الدراسة أونلاين في مجموعات صغيرة تفاعلية، فيها شرح مباشر وحل مسائل مع المدرب ومراجعة للكود. المسار ٣ مستويات، كل مستوى ٥ محاضرات (بإجمالي ١٥ محاضرة). اسألنا عن المواعيد المتاحة.",
+        "The track is delivered online in small interactive groups, with live explanations, guided problem solving, and instructor review. It has 3 levels, each with 5 two-hour sessions (10 hours per level). Ask us about available schedules.",
+        "الدراسة أونلاين في مجموعات صغيرة تفاعلية، فيها شرح مباشر وحل مسائل مع المدرب ومراجعة للكود. المسار ٣ مستويات، كل مستوى ٥ محاضرات، كل محاضرة ساعتين (١٠ ساعات للمستوى). اسألنا عن المواعيد المتاحة.",
       ),
     },
     {
-      q: text("What does each level cost?", "سعر المستوى والمسار كامل كام؟"),
+      q: text("What does each level cost?", "سعر المستوى كام؟"),
       a: text(
-        "Each level costs 1,200 EGP per learner. All three levels cost 3,600 EGP for 15 sessions total. You can inquire about one level at a time.",
-        "كل مستوى بـ1,200 جنيه لكل طالب. التلات مستويات بـ3,600 جنيه لإجمالي ١٥ محاضرة. تقدر تستفسر عن مستوى واحد في كل مرة.",
+        "Each level costs 1,200 EGP per learner for 5 sessions (10 hours). You can inquire about one level at a time.",
+        "كل مستوى بـ1,200 جنيه لكل طالب، وفيه ٥ محاضرات (١٠ ساعات). تقدر تستفسر عن مستوى واحد في كل مرة.",
       ),
     },
     {

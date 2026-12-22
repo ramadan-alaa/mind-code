@@ -277,7 +277,7 @@ export const professionalCourses: Course[] = [
   }),
   professionalCourse({
     slug: "typescript",
-    oldPrice: 1400,
+    oldPrice: 1200,
     name: "TypeScript",
     color: "#66a8fb",
     symbol: "TS",

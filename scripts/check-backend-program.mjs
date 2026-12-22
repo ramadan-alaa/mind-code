@@ -107,7 +107,7 @@ try {
     createHash("sha256")
       .update(JSON.stringify(courses.slice(0, 8)))
       .digest("hex"),
-    "f820b3c40170f4ede2978242f82cb322acd55110ca3e786d22e9c4fbc7b08260",
+    "df14029f65969176f55c1b5c7daf3906585fb07df2f4b3114a2c282da6f387aa",
     "Unrelated course content and pricing must remain unchanged",
   );
   const course = courses.find((c) => c.slug === "backend");
@@ -179,10 +179,10 @@ try {
           "1,800",
         );
         await expect(cardFor("backend").locator(".course-facts")).toContainText(
-          "24",
+          lang === "ar" ? "6 محاضراتلكل مستوى" : "6 sessionsper level",
         );
         await expect(cardFor("backend").locator(".course-facts")).toContainText(
-          "48",
+          lang === "ar" ? "12 ساعاتلكل مستوى" : "12 hoursper level",
         );
         await expect(
           cardFor("backend").locator(".course-price strong"),
@@ -217,11 +217,9 @@ try {
               `nav[aria-label="${lang === "ar" ? "مستويات البرنامج" : "Program levels"}"] a`,
             ),
           ).toHaveCount(4);
-          await expect(page.locator(".course-total-note")).toContainText(
-            "6,400",
+          await expect(page.locator(".course-total-note")).not.toContainText(
+            /6,400|48|24/,
           );
-          await expect(page.locator(".course-total-note")).toContainText("48");
-          await expect(page.locator(".course-total-note")).toContainText("24");
           await expect(page.locator(".course-total-note")).not.toContainText(
             "أسبوع",
           );

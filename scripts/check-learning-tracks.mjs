@@ -170,8 +170,7 @@ try {
     "src/data/programmingPrograms.ts",
   );
   for (const original of programmingPrograms) {
-    const current = { ...courses.find((c) => c.slug === original.slug) };
-    if (original.slug === "python") delete current.localizedName;
+    const current = courses.find((c) => c.slug === original.slug);
     assert.deepEqual(
       current,
       original,
