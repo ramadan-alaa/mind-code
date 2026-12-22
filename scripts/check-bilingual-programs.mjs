@@ -100,7 +100,7 @@ try {
   );
   assert.equal(
     hash(courses.slice(0, 8)),
-    "f820b3c40170f4ede2978242f82cb322acd55110ca3e786d22e9c4fbc7b08260",
+    "df14029f65969176f55c1b5c7daf3906585fb07df2f4b3114a2c282da6f387aa",
     "Unrelated courses must remain unchanged",
   );
   const pricing = courses.slice(0, 12).map((c) => ({
@@ -120,7 +120,7 @@ try {
   }));
   assert.equal(
     hash(pricing),
-    "fa0fc05a53835f4f4f69f8f0efcdfd1c1c64a5ea6d23167ba70aa387970b3cab",
+    "1707672428260652141b23b758f38e31091e90873fae28d547088195c4b3b8fc",
     "Every price, original price, discount and teaching-hour configuration must be preserved",
   );
   programs.forEach(verifyTranslations);

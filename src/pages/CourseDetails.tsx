@@ -28,7 +28,6 @@ import {
   courses,
   courseCategories,
   courseCategory,
-  courseTotals,
   type Localized,
 } from "../data/courses";
 import { academy } from "../config/academy";
@@ -278,7 +277,6 @@ function SharedCourseDetails() {
   const selectedLevel = course.levels[levelIndex];
   const selectedPrice = selectedLevel.price ?? course.price;
   const selectedOldPrice = selectedLevel.oldPrice ?? course.oldPrice;
-  const totals = courseTotals(course);
   const isTrackOverview =
     (course.slug === "backend" || course.overviewPage) && !levelSlug;
   const selectedSessions = selectedLevel.sessions?.length ?? course.sessions;
@@ -286,7 +284,6 @@ function SharedCourseDetails() {
     ? selectedSessions * (selectedLevel.hoursPerSession ?? 2)
     : course.hours;
   const hasHours = selectedHours > 0;
-  const hasTotalHours = totals.hours > 0;
   const overview = isTrackOverview
     ? course.description
     : (selectedLevel.overview ?? course.description);
@@ -310,13 +307,13 @@ function SharedCourseDetails() {
       isTrackOverview && course.overviewPage
         ? `${overview.en} ${course.levels.length} levels, ${selectedSessions} ${course.sessionCountsProposed ? "proposed sessions" : "sessions"} per level. ${course.price.toLocaleString("en-US")} EGP per learner and level.`
         : isTrackOverview
-          ? `Learn C# and ASP.NET Core backend development online: ${course.levels.length} levels, ${selectedSessions} sessions and ${selectedHours} hours per level. Each level costs ${course.price.toLocaleString("en-US")} EGP; the complete track costs ${totals.price.toLocaleString("en-US")} EGP.`
+          ? `Learn C# and ASP.NET Core backend development online: ${course.levels.length} levels, ${selectedSessions} sessions and ${selectedHours} hours per level. Each level costs ${course.price.toLocaleString("en-US")} EGP.`
           : `${overview.en} Level ${levelIndex + 1}: ${selectedLevel.en}, ${selectedSessions} ${course.sessionCountsProposed ? "proposed sessions" : "sessions"}${selectedHours > 0 ? `, ${selectedHours} hours` : ""}, ${selectedPrice.toLocaleString("en-US")} EGP per learner and level.`,
     ar: isolateTechnicalText(
       isTrackOverview && course.overviewPage
         ? `${overview.ar} ${course.levels.length} مستويات، ${selectedSessions} ${course.sessionCountsProposed ? "محاضرات مقترحة" : "محاضرات"} لكل مستوى. ${course.price.toLocaleString("en-US")} جنيه لكل طالب لكل مستوى.`
         : isTrackOverview
-          ? `تعلم تطوير الـBack-End باستخدام C# وASP.NET Core أونلاين: ٤ مستويات، ${selectedSessions} محاضرات و${selectedHours} ساعة لكل مستوى. كل مستوى بـ${course.price.toLocaleString("en-US")} جنيه، والمسار بالكامل بـ${totals.price.toLocaleString("en-US")} جنيه.`
+          ? `تعلم تطوير الـBack-End باستخدام C# وASP.NET Core أونلاين: ٤ مستويات، ${selectedSessions} محاضرات و${selectedHours} ساعة لكل مستوى. كل مستوى بـ${course.price.toLocaleString("en-US")} جنيه.`
           : `${overview.ar} المستوى ${levelIndex + 1}: ${selectedLevel.ar}، ${selectedSessions} ${course.sessionCountsProposed ? "محاضرات مقترحة" : "محاضرات"}${selectedHours > 0 ? `، ${selectedHours} ساعات` : ""}، بسعر ${selectedPrice.toLocaleString("en-US")} جنيه للطالب للمستوى.`,
     ),
   };
@@ -1004,8 +1001,8 @@ function SharedCourseDetails() {
             {course.sessionCountsProposed && (
               <p className="course-section-description">
                 {copy(
-                  `Session counts are proposed for local preview and await academy approval. Track total: ${totals.sessions} sessions across ${course.levels.length} levels. Ask about available schedules and placement.`,
-                  `أعداد المحاضرات مقترحة للمعاينة المحلية ومستنية موافقة الأكاديمية. إجمالي المسار: ${totals.sessions} محاضرة على ${course.levels.length} مستويات. اسألنا عن المواعيد المتاحة والمستوى المناسب ليك.`,
+                  `Session counts are proposed for local preview and await academy approval. Ask about available schedules and placement.`,
+                  `أعداد المحاضرات مقترحة للمعاينة المحلية ومستنية موافقة الأكاديمية. اسألنا عن المواعيد المتاحة والمستوى المناسب ليك.`,
                 )}
               </p>
             )}
@@ -1407,24 +1404,8 @@ function SharedCourseDetails() {
                   {content(selectedLevel)}
                 </p>
                 <p>
-                  {copy("Complete course: ", "الكورس بالكامل: ")}
-                  {totals.price.toLocaleString("en-US")} {copy("EGP", "ج.م")} ·{" "}
-                  {hasTotalHours && (
-                    <>
-                      {totals.hours} {copy("hours", "ساعة")} ·{" "}
-                    </>
-                  )}
-                  {totals.sessions}{" "}
                   {course.program
-                    ? copy("sessions", "محاضرة")
-                    : copy("weekly sessions", "محاضرة أسبوعية")}
-                  {course.sessionCountsProposed && (
-                    <> {copy("(proposed)", "(مقترح)")}</>
-                  )}
-                </p>
-                <p>
-                  {course.program
-                    ? hasTotalHours
+                    ? hasHours
                       ? copy(
                           "Each session lasts two hours. Ask about available schedules and booking steps; an inquiry does not confirm a booking.",
                           "كل محاضرة ساعتين. اسألنا عن المواعيد المتاحة وخطوات الحجز؛ الاستفسار مش تأكيد للحجز.",

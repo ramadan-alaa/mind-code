@@ -48,14 +48,6 @@ const track = (
 ): Course => {
   const sessionCountsProposed = config.sessionCountsProposed ?? false;
   const sessionsPerLevel = levels[0].sessions!.length;
-  const totalSessions = levels.reduce(
-    (sum, item) => sum + item.sessions!.length,
-    0,
-  );
-  const totalHours = levels.reduce(
-    (sum, item) => sum + item.sessions!.length * (item.hoursPerSession ?? 2),
-    0,
-  );
   return {
     ...config,
     program: true,
@@ -91,8 +83,8 @@ const track = (
               "كام محاضرة في كل مستوى؟",
             ),
             a: text(
-              `Each level has ${sessionsPerLevel} live two-hour sessions (${sessionsPerLevel * 2} hours per level). All ${levels.length} levels total ${totalSessions} sessions and ${totalHours} teaching hours. Ask us about available schedules and placement.`,
-              `كل مستوى ${sessionsPerLevel} محاضرات لايف، كل محاضرة ساعتين (${sessionsPerLevel * 2} ساعة للمستوى). المسار بالكامل ${totalSessions} محاضرة و${totalHours} ساعة تدريس على ${levels.length} مستويات. اسألنا عن المواعيد المتاحة والمستوى المناسب ليك.`,
+              `Each level has ${sessionsPerLevel} live two-hour sessions (${sessionsPerLevel * 2} hours per level). Ask us about available schedules and placement.`,
+              `كل مستوى ${sessionsPerLevel} محاضرات لايف، كل محاضرة ساعتين (${sessionsPerLevel * 2} ساعة للمستوى). اسألنا عن المواعيد المتاحة والمستوى المناسب ليك.`,
             ),
           },
       {
