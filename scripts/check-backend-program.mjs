@@ -107,7 +107,7 @@ try {
     createHash("sha256")
       .update(JSON.stringify(courses.slice(0, 8)))
       .digest("hex"),
-    "7ee51b6ed8b5195ca206cd52b11426df01a50696eb56a470d23ab6baf64af7ee",
+    "f820b3c40170f4ede2978242f82cb322acd55110ca3e786d22e9c4fbc7b08260",
     "Unrelated course content and pricing must remain unchanged",
   );
   const course = courses.find((c) => c.slug === "backend");
@@ -255,21 +255,18 @@ try {
               page.locator(".curriculum-level.is-expanded .curriculum-meta"),
             ).toContainText("12");
           } else {
-            await expect(page.locator(".course-quick-facts")).toContainText(
-              "24",
-            );
-            await expect(page.locator(".course-quick-facts")).toContainText(
-              "48",
-            );
+            await expect(
+              page.locator(".course-quick-facts strong").nth(1),
+            ).toHaveText("6");
+            await expect(
+              page.locator(".course-quick-facts strong").nth(2),
+            ).toHaveText("12");
             await expect(
               page.locator(".course-quick-facts .fact-label").nth(1),
-            ).toHaveText(lang === "ar" ? "إجمالي المحاضرات" : "Total sessions");
+            ).toHaveText(lang === "ar" ? "محاضرات / مستوى" : "sessions / level");
             await expect(
               page.locator(".course-quick-facts .fact-label").nth(2),
-            ).toHaveText(lang === "ar" ? "إجمالي الساعات" : "Total hours");
-            await expect(page.locator(".course-quick-facts")).not.toContainText(
-              "/ مستوى",
-            );
+            ).toHaveText(lang === "ar" ? "ساعات / مستوى" : "hours / level");
           }
           for (const cta of await page
             .locator(

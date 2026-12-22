@@ -851,6 +851,7 @@ h2 {
   margin-top: 10px;
 }
 .course-facts {
+  margin-top: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 11px 6px;
@@ -870,7 +871,6 @@ h2 {
   width: 12px;
 }
 .course-price {
-  margin-top: auto;
   border-top: 1px solid var(--border);
   padding-block: 15px 18px;
 }

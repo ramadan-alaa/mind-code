@@ -237,6 +237,13 @@ try {
       await expect(
         card(spec.slug).locator(".course-price strong"),
       ).toContainText(spec.price.toLocaleString("en-US"));
+      await expect(
+        card(spec.slug).locator(".course-facts > span").nth(2),
+      ).toHaveText(
+        lang === "en"
+          ? `${spec.counts[0]} sessionsper level`
+          : `${spec.counts[0]} محاضراتلكل مستوى`,
+      );
       await page.getByRole("textbox").fill(spec.name[lang === "en" ? 0 : 1]);
       await expect(card(spec.slug)).toHaveCount(1);
       await page.getByRole("textbox").fill("");
@@ -265,8 +272,7 @@ try {
             await expect(page.locator("h1")).toContainText(
               spec.name[lang === "en" ? 0 : 1],
             );
-            const factIndex =
-              selected < 0 ? totals[c.slug].sessions : spec.counts[selected];
+            const factIndex = spec.counts[Math.max(selected, 0)];
             await expect(
               page.locator(".quick-fact-card").nth(1).locator("strong"),
             ).toHaveText(String(factIndex));

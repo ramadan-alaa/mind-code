@@ -21,7 +21,7 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { courseTotals, type Course, type Localized } from "../data/courses";
+import type { Course, Localized } from "../data/courses";
 const technicalTerms =
   /((?:\.[A-Za-z]|\d+[A-Za-z]|[A-Za-z])(?:[A-Za-z0-9_+#./-]|::)*(?:[ \t\u00a0]+(?:\d+[A-Za-z]|[A-Za-z])(?:[A-Za-z0-9_+#./-]|::)*)*)/g;
 // Native options, metadata and messaging need the Unicode equivalent of <bdi>.
@@ -188,10 +188,6 @@ export function TechIcon({ course }: { course: Course }) {
 }
 export function CourseCard({ course }: { course: Course }) {
   const { copy, t, local, courseName } = useCopy();
-  const totals =
-    course.slug === "backend" || course.overviewPage
-      ? courseTotals(course)
-      : undefined;
   return (
     <Reveal className="course-card">
       <div className="course-top">
@@ -224,29 +220,21 @@ export function CourseCard({ course }: { course: Course }) {
         <span>
           <CalendarDays size={14} />
           <span>
-            <bdi>{totals?.sessions ?? course.sessions}</bdi>{" "}
+            <bdi>{course.sessions}</bdi>{" "}
             {copy("sessions", "محاضرات")}
             {course.sessionCountsProposed && (
               <> {copy("(proposed)", "(مقترح)")}</>
             )}
-            <small>
-              {totals
-                ? copy("total", "إجمالي")
-                : copy("per level", "لكل مستوى")}
-            </small>
+            <small>{copy("per level", "لكل مستوى")}</small>
           </span>
         </span>
-        {(totals ? totals.hours > 0 : course.hours > 0) && (
+        {course.hours > 0 && (
           <span>
             <Clock3 size={14} />
             <span>
-              <bdi>{totals?.hours ?? course.hours}</bdi>{" "}
+              <bdi>{course.hours}</bdi>{" "}
               {copy("hours", "ساعات")}
-              <small>
-                {totals
-                  ? copy("total", "إجمالي")
-                  : copy("per level", "لكل مستوى")}
-              </small>
+              <small>{copy("per level", "لكل مستوى")}</small>
             </span>
           </span>
         )}

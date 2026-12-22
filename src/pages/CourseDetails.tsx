@@ -285,7 +285,7 @@ function SharedCourseDetails() {
   const selectedHours = selectedLevel.sessions
     ? selectedSessions * (selectedLevel.hoursPerSession ?? 2)
     : course.hours;
-  const hasHours = (isTrackOverview ? totals.hours : selectedHours) > 0;
+  const hasHours = selectedHours > 0;
   const hasTotalHours = totals.hours > 0;
   const overview = isTrackOverview
     ? course.description
@@ -308,15 +308,15 @@ function SharedCourseDetails() {
   const pageDescription = {
     en:
       isTrackOverview && course.overviewPage
-        ? `${overview.en} ${course.levels.length} levels, ${totals.sessions} ${course.sessionCountsProposed ? "proposed sessions" : "sessions"}. ${course.price.toLocaleString("en-US")} EGP per learner and level.`
+        ? `${overview.en} ${course.levels.length} levels, ${selectedSessions} ${course.sessionCountsProposed ? "proposed sessions" : "sessions"} per level. ${course.price.toLocaleString("en-US")} EGP per learner and level.`
         : isTrackOverview
-          ? `Learn C# and ASP.NET Core backend development online: ${course.levels.length} levels, ${totals.sessions} sessions and ${totals.hours} hours. Each level costs ${course.price.toLocaleString("en-US")} EGP; the complete track costs ${totals.price.toLocaleString("en-US")} EGP.`
+          ? `Learn C# and ASP.NET Core backend development online: ${course.levels.length} levels, ${selectedSessions} sessions and ${selectedHours} hours per level. Each level costs ${course.price.toLocaleString("en-US")} EGP; the complete track costs ${totals.price.toLocaleString("en-US")} EGP.`
           : `${overview.en} Level ${levelIndex + 1}: ${selectedLevel.en}, ${selectedSessions} ${course.sessionCountsProposed ? "proposed sessions" : "sessions"}${selectedHours > 0 ? `, ${selectedHours} hours` : ""}, ${selectedPrice.toLocaleString("en-US")} EGP per learner and level.`,
     ar: isolateTechnicalText(
       isTrackOverview && course.overviewPage
-        ? `${overview.ar} ${course.levels.length} مستويات، ${totals.sessions} ${course.sessionCountsProposed ? "محاضرة مقترحة" : "محاضرة"}. ${course.price.toLocaleString("en-US")} جنيه لكل طالب لكل مستوى.`
+        ? `${overview.ar} ${course.levels.length} مستويات، ${selectedSessions} ${course.sessionCountsProposed ? "محاضرات مقترحة" : "محاضرات"} لكل مستوى. ${course.price.toLocaleString("en-US")} جنيه لكل طالب لكل مستوى.`
         : isTrackOverview
-          ? `تعلم تطوير الـBack-End باستخدام C# وASP.NET Core أونلاين: ٤ مستويات، ${totals.sessions} محاضرة، ${totals.hours} ساعة. كل مستوى بـ${course.price.toLocaleString("en-US")} جنيه، والمسار بالكامل بـ${totals.price.toLocaleString("en-US")} جنيه.`
+          ? `تعلم تطوير الـBack-End باستخدام C# وASP.NET Core أونلاين: ٤ مستويات، ${selectedSessions} محاضرات و${selectedHours} ساعة لكل مستوى. كل مستوى بـ${course.price.toLocaleString("en-US")} جنيه، والمسار بالكامل بـ${totals.price.toLocaleString("en-US")} جنيه.`
           : `${overview.ar} المستوى ${levelIndex + 1}: ${selectedLevel.ar}، ${selectedSessions} ${course.sessionCountsProposed ? "محاضرات مقترحة" : "محاضرات"}${selectedHours > 0 ? `، ${selectedHours} ساعات` : ""}، بسعر ${selectedPrice.toLocaleString("en-US")} جنيه للطالب للمستوى.`,
     ),
   };
@@ -769,10 +769,8 @@ function SharedCourseDetails() {
             },
             {
               Icon: CalendarDays,
-              value: `${isTrackOverview ? totals.sessions : selectedSessions}`,
-              label: isTrackOverview
-                ? copy("Total sessions", "إجمالي المحاضرات")
-                : t("sessions"),
+              value: `${selectedSessions}`,
+              label: t("sessions"),
               sub: !hasHours
                 ? copy("Live online sessions", "محاضرات أونلاين مباشرة")
                 : course.sessionCountsProposed
@@ -787,10 +785,8 @@ function SharedCourseDetails() {
             hasHours
               ? {
                   Icon: Clock3,
-                  value: `${isTrackOverview ? totals.hours : selectedHours}`,
-                  label: isTrackOverview
-                    ? copy("Total hours", "إجمالي الساعات")
-                    : t("hours"),
+                  value: `${selectedHours}`,
+                  label: t("hours"),
                   sub: copy("Intensive learning", "تدريب وتطبيق مركز"),
                 }
               : {

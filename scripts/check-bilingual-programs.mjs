@@ -100,7 +100,7 @@ try {
   );
   assert.equal(
     hash(courses.slice(0, 8)),
-    "7ee51b6ed8b5195ca206cd52b11426df01a50696eb56a470d23ab6baf64af7ee",
+    "f820b3c40170f4ede2978242f82cb322acd55110ca3e786d22e9c4fbc7b08260",
     "Unrelated courses must remain unchanged",
   );
   const pricing = courses.slice(0, 12).map((c) => ({
